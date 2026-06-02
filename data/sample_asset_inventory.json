@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "subsystem": "HIS门诊",
+      "deployment_location": "门诊服务器-1",
+      "business_weight": 0.9,
+      "asset_id": "ASSET-HIS-OP-001"
+    },
+    {
+      "subsystem": "HIS住院",
+      "deployment_location": "住院服务器-1",
+      "business_weight": 1.0,
+      "asset_id": "ASSET-HIS-IP-001"
+    },
+    {
+      "subsystem": "LIS",
+      "deployment_location": "检验科服务器",
+      "business_weight": 0.7,
+      "asset_id": "ASSET-LIS-001"
+    },
+    {
+      "subsystem": "PACS",
+      "deployment_location": "影像科服务器",
+      "business_weight": 0.6,
+      "asset_id": "ASSET-PACS-001"
+    },
+    {
+      "subsystem": "电子病历",
+      "deployment_location": "病案科服务器",
+      "business_weight": 0.95,
+      "asset_id": "ASSET-EMR-001"
+    },
+    {
+      "subsystem": "医保结算",
+      "deployment_location": "医保办服务器",
+      "business_weight": 0.85,
+      "asset_id": "ASSET-MI-001"
+    }
+  ]
+}

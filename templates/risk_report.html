@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漏洞风险量化报告</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: #f9fafb;
+            color: #1f2937;
+        }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff;
+            border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        header { background: #1f2937; color: #fff; padding: 24px 32px; border-radius: 8px 8px 0 0; }
+        header h1 { margin: 0 0 8px 0; font-size: 24px; }
+        .meta { font-size: 14px; color: #9ca3af; }
+        .content { padding: 32px; }
+        h2 { font-size: 18px; color: #1f2937; border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px; margin: 24px 0 16px; }
+        h2:first-of-type { margin-top: 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+        .stat-card { background: #f3f4f6; padding: 16px; border-radius: 6px; text-align: center; }
+        .stat-value { font-size: 28px; font-weight: 700; }
+        .stat-label { font-size: 12px; color: #6b7280; margin-top: 4px; }
+        .stat-card.high .stat-value { color: #dc2626; }
+        .stat-card.medium .stat-value { color: #f59e0b; }
+        .stat-card.low .stat-value { color: #22c55e; }
+        .severity-high { color: #dc2626; font-weight: 600; }
+        .severity-medium { color: #f59e0b; font-weight: 600; }
+        .severity-low { color: #22c55e; font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { background: #1f2937; color: #fff; text-align: left; padding: 12px 16px; }
+        td { padding: 10px 16px; border-bottom: 1px solid #e5e7eb; }
+        tr:hover { background: #f9fafb; }
+        .risk-bar-container { width: 100%; height: 8px; background: #e5e7eb; border-radius: 4px; }
+        .risk-bar { height: 8px; border-radius: 4px; }
+        .risk-high { background: #dc2626; }
+        .risk-medium { background: #f59e0b; }
+        .risk-low { background: #22c55e; }
+        .subsystem-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+        .tag { background: #e5e7eb; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+        .urgency-immediate { background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+        .urgency-week { background: #f59e0b; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+        .urgency-month { background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+        .urgency-acceptable { background: #22c55e; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+        .chart-placeholder { background: #f3f4f6; padding: 20px; border-radius: 6px; text-align: center; color: #6b7280; }
+        @media print {
+            body { background: #fff; margin: 0; }
+            .container { box-shadow: none; }
+            header { background: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none; }
+        }
+        .footer { text-align: center; padding: 16px; color: #9ca3af; font-size: 12px; border-top: 1px solid #e5e7eb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ 漏洞风险量化报告</h1>
+            <div class="meta">生成时间: {{ result.generated_at.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+        </header>
+        <div class="content">
+            <h2>📊 统计摘要</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">{{ result.total_cves }}</div>
+                    <div class="stat-label">总计漏洞</div>
+                </div>
+                <div class="stat-card high">
+                    <div class="stat-value">{{ result.high_risk_count }}</div>
+                    <div class="stat-label">高危</div>
+                </div>
+                <div class="stat-card medium">
+                    <div class="stat-value">{{ result.medium_risk_count }}</div>
+                    <div class="stat-label">中危</div>
+                </div>
+                <div class="stat-card low">
+                    <div class="stat-value">{{ result.low_risk_count }}</div>
+                    <div class="stat-label">低危</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ "%.1f"|format(result.avg_exposure_days) }}</div>
+                    <div class="stat-label">平均暴露天数</div>
+                </div>
+            </div>
+
+            <h2>🔍 子系统风险汇总</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>子系统</th>
+                        <th>最大风险分</th>
+                        <th>平均风险分</th>
+                        <th>漏洞数</th>
+                        <th>风险等级</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subsystem, data in subsystem_summary.items() %}
+                    <tr>
+                        <td><strong>{{ subsystem }}</strong></td>
+                        <td>{{ data.max_risk_score }}</td>
+                        <td>{{ data.avg_risk_score }}</td>
+                        <td>{{ data.cve_count }}</td>
+                        <td>
+                            {% if data.max_risk_score >= 7.0 %}
+                            <span class="severity-high">高危</span>
+                            {% elif data.max_risk_score >= 4.0 %}
+                            <span class="severity-medium">中危</span>
+                            {% else %}
+                            <span class="severity-low">低危</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <h2>⚠️ 风险矩阵（按风险分降序）</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>CVE编号</th>
+                        <th>CVSS</th>
+                        <th>严重性</th>
+                        <th>风险分</th>
+                        <th>暴露天数</th>
+                        <th>受影响子系统</th>
+                        <th>修复建议</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in result.matrix %}
+                    <tr>
+                        <td>{{ entry.priority_rank }}</td>
+                        <td><code>{{ entry.cve_id }}</code></td>
+                        <td>{{ entry.cvss_base_score }}</td>
+                        <td>
+                            {% if entry.severity == 'HIGH' %}
+                            <span class="severity-high">{{ entry.severity }}</span>
+                            {% elif entry.severity == 'MEDIUM' %}
+                            <span class="severity-medium">{{ entry.severity }}</span>
+                            {% else %}
+                            <span class="severity-low">{{ entry.severity }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="risk-bar-container">
+                                <div class="risk-bar {% if entry.aggregate_risk_score >= 7.0 %}risk-high{% elif entry.aggregate_risk_score >= 4.0 %}risk-medium{% else %}risk-low{% endif %}"
+                                     style="width: {{ (entry.aggregate_risk_score / 10 * 100)|int }}%"></div>
+                            </div>
+                            {{ entry.aggregate_risk_score }}
+                        </td>
+                        <td>{{ entry.exposure_days }}天</td>
+                        <td>
+                            <div class="subsystem-tags">
+                                {% for sub in entry.subsystem_risks.keys() %}
+                                <span class="tag">{{ sub }} ({{ entry.subsystem_risks[sub] }})</span>
+                                {% endfor %}
+                            </div>
+                        </td>
+                        <td>
+                            {% if entry.patch_urgency == 'IMMEDIATE' %}
+                            <span class="urgency-immediate">立即</span>
+                            {% elif entry.patch_urgency == 'WITHIN_WEEK' %}
+                            <span class="urgency-week">一周内</span>
+                            {% elif entry.patch_urgency == 'WITHIN_MONTH' %}
+                            <span class="urgency-month">一月内</span>
+                            {% else %}
+                            <span class="urgency-acceptable">可接受</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <h2>🔧 优先修复建议（Top 5）</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>优先级</th>
+                        <th>CVE编号</th>
+                        <th>CVSS</th>
+                        <th>风险分</th>
+                        <th>修复建议</th>
+                        <th>受影响子系统</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in top_remediations %}
+                    <tr>
+                        <td>#{{ loop.index }}</td>
+                        <td><code>{{ item.cve_id }}</code></td>
+                        <td>{{ item.cvss_base_score }}</td>
+                        <td style="color: {{ item.severity_color }}">{{ item.risk_score }}</td>
+                        <td>
+                            {% if item.patch_urgency == 'IMMEDIATE' %}
+                            <span class="urgency-immediate">立即处理</span>
+                            {% elif item.patch_urgency == 'WITHIN_WEEK' %}
+                            <span class="urgency-week">一周内处理</span>
+                            {% elif item.patch_urgency == 'WITHIN_MONTH' %}
+                            <span class="urgency-month">一月内处理</span>
+                            {% else %}
+                            <span class="urgency-acceptable">可接受</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.affected_subsystems|join(', ') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="footer">
+            本报告由 HIS 漏洞风险量化引擎自动生成 | 仅供内部安全评估使用
+        </div>
+    </div>
+</body>
+</html>

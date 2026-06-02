@@ -1,0 +1,29 @@
+# HIS Vuln Risk Quant - docker-compose.yml
+version: "3.8"
+
+services:
+  his-vuln-risk-quant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: his-vuln-risk-quant
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml
+      - ./logs:/app/logs
+    environment:
+      - LOG_LEVEL=INFO
+      - HOST=0.0.0.0
+      - PORT=8000
+      - NVD_API_KEY=${NVD_API_KEY:-}
+      - CNNVD_API_KEY=${CNNVD_API_KEY:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

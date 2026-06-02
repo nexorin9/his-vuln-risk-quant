@@ -1,0 +1,53 @@
+# Environment
+.env
+.venv/
+venv/
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Test / coverage
+.pytest_cache/
+.coverage
+coverage/
+.mypy_cache/
+.ruff_cache/
+test-output.log
+build.log
+
+# Node (if any)
+node_modules/
+npm-debug.log*
+
+# Project specific
+data/output/
+data/*.csv
+data/*.json
+!data/sample_cve_list.json
+!data/sample_asset_inventory.json
+!data/sample_patch_plan.json
+logs/
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Round meta (never publish)
+score.json
+*.output

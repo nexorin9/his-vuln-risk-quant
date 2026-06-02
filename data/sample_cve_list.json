@@ -1,0 +1,84 @@
+{
+  "cves": [
+    {
+      "cve_id": "CVE-2021-44228",
+      "cvss_base_score": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "published_date": "2021-12-10T00:00:00Z",
+      "affected_component": "log4j",
+      "description": "Log4Shell vulnerability in Apache Log4j2"
+    },
+    {
+      "cve_id": "CVE-2022-22965",
+      "cvss_base_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "published_date": "2022-03-18T00:00:00Z",
+      "affected_component": "spring-core",
+      "description": "Spring4Shell RCE vulnerability"
+    },
+    {
+      "cve_id": "CVE-2021-37533",
+      "cvss_base_score": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "published_date": "2021-08-05T00:00:00Z",
+      "affected_component": "hibernate-validator",
+      "description": "Hibernate Validator denial of service"
+    },
+    {
+      "cve_id": "CVE-2020-13951",
+      "cvss_base_score": 5.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "published_date": "2020-07-15T00:00:00Z",
+      "affected_component": "apacheds",
+      "description": "Apache Directory Server information disclosure"
+    },
+    {
+      "cve_id": "CVE-2019-12400",
+      "cvss_base_score": 4.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "published_date": "2019-07-22T00:00:00Z",
+      "affected_component": "skywalking",
+      "description": "Apache SkyWalking SQL injection"
+    },
+    {
+      "cve_id": "CVE-2021-45046",
+      "cvss_base_score": 9.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "published_date": "2021-12-14T00:00:00Z",
+      "affected_component": "log4j-core",
+      "description": "Log4j denial of service vulnerability"
+    },
+    {
+      "cve_id": "CVE-2022-1471",
+      "cvss_base_score": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "published_date": "2022-05-01T00:00:00Z",
+      "affected_component": "snakeyaml",
+      "description": "SnakeYaml deserialization issue"
+    },
+    {
+      "cve_id": "CVE-2022-21497",
+      "cvss_base_score": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "published_date": "2022-04-22T00:00:00Z",
+      "affected_component": "jetty",
+      "description": "Jetty security bypass"
+    },
+    {
+      "cve_id": "CVE-2021-3281",
+      "cvss_base_score": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "published_date": "2021-01-08T00:00:00Z",
+      "affected_component": "tomcat",
+      "description": "Apache Tomcat request smuggling"
+    },
+    {
+      "cve_id": "CVE-2020-26139",
+      "cvss_base_score": 2.5,
+      "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "published_date": "2020-09-30T00:00:00Z",
+      "affected_component": "opensaml",
+      "description": "OpenSAML signature validation bypass"
+    }
+  ]
+}

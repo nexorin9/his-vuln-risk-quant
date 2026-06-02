@@ -1,0 +1,25 @@
+# Docker ignore
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+*.pycache
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.log
+logs/
+data/*.json
+data/*.db
+!data/sample_*.json
+.env
+*.md
+tests/
+docs/
+.coverage
+coverage/
+*.egg-info
+dist/
+build/
+target/

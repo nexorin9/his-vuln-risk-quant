@@ -1,0 +1,29 @@
+audit:
+  max_backup_files: 5
+  max_file_size_mb: 10
+  path: ./logs/audit.log
+business_weights:
+  HIS住院: 1.0
+  HIS门诊: 0.95
+  LIS: 0.7
+  PACS: 0.6
+  医保结算: 0.85
+  电子病历: 0.95
+cvss_thresholds:
+  high: 7.0
+  low: 0.0
+  medium: 4.0
+database:
+  max_connections: 10
+  path: ./data/vuln_quant.db
+exposure_coefficient:
+  days_0_30: 1.0
+  days_31_90: 1.2
+  days_91_plus: 1.5
+patch_deadlines:
+  critical: 7
+  high: 30
+  medium: 90
+rate_limit:
+  burst_size: 10
+  requests_per_minute: 60
